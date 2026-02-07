@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Propose Day 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to bottom,#ff4e6a,#ff9a9e);
+    height:100vh;
+    overflow:hidden;
+    color:#fff;
+}
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    font-size:22px;
+    transition:transform .6s ease,opacity .6s ease;
+}
+.hidden{
+    transform:translateX(100%);
+    opacity:0;
+}
+h1{font-size:32px;margin-bottom:10px;}
+p{font-size:18px;line-height:1.6;}
+
+/* 👇 CONFESSION SCROLL BOX */
+.confession-box{
+    max-height:60vh;
+    overflow-y:auto;
+    padding:15px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.15);
+    max-width:520px;
+}
+
+/* Buttons */
+button{
+    margin:15px;
+    padding:12px 28px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    cursor:pointer;
+}
+.yes{background:#fff;color:#ff4e6a;}
+.no{
+    background:transparent;
+    color:#fff;
+    border:2px solid #fff;
+    position:relative;
+}
+
+/* 🌹 Rose petals */
+.petal{
+    position:fixed;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const herName = "Vaish";
+
+const confession = `
+Laal phool, neela phool… meri Vaish saab beautiful 😌 hehe.
+
+Sach bolu toh tujhe propose karne ka sochun bhi,
+toh kabhi kabhi lagta hai ki mujh jaise chutiye ko
+itni acchi ladki mil hi nahi sakti…
+
+Par jo bhi ho,
+I loveee youuu sooo muchhh ❤️
+and alwayssss <<<<33333
+
+Aaj, kal, hamesha, forever — always.
+Jitna bol lu, gussa kar lu,
+Neih ke liye toh sirf tere liye hi pyaar rahega,
+aur dher saara… 💖
+
+More than yesterday,
+less than tomorrow.
+
+Khada hoon tere saath,
+teri har problem ko khud pe lene ke liye.
+Jab tak main hoon,
+kuch bhi nahi hone dunga tujhe.
+
+I’ll try my best to keep you happy,
+kyunki tujhe khush dekhna hi
+woh ek cheez hai
+jo mujhe sach mein khush karti hai ❤️
+iss paragraph pe click karo ek or last cheez baaki hai
+`;
+</script>
+
+<!-- Screen 1 -->
+<div class="screen" id="s1">
+    <h1>Hey <span id="n1"></span> 🌹</h1>
+    <p>Tap karo… kuch special hai 💕</p>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen hidden" id="s2">
+    <p>
+        Kabhi socha nahi tha ki<br>
+        kisi se baat karna itna achha lag sakta hai ✨
+    </p>
+</div>
+
+<!-- Screen 3 (CONFESSION WITH SCROLL) -->
+<div class="screen hidden" id="s3">
+    <h1>For you 💖</h1>
+    <div class="confession-box">
+        <p id="confessionText"></p>
+    </div>
+    <p style="font-size:14px;opacity:.8;margin-top:10px;">
+        (scroll up–down to read)
+    </p>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen hidden" id="s4">
+    <h1>So <span id="n2"></span> 💍</h1>
+    <p>Will you be mine?</p>
+    <button class="yes" onclick="yes()">Yes 💖</button>
+    <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<script>
+document.getElementById("n1").innerText = herName;
+document.getElementById("n2").innerText = herName;
+document.getElementById("confessionText").innerText = confession;
+
+/* Tap navigation */
+let current=1;
+document.body.addEventListener("click",()=>{
+    if(current<4){
+        document.getElementById("s"+current).classList.add("hidden");
+        current++;
+        document.getElementById("s"+current).classList.remove("hidden");
+    }
+});
+
+/* YES */
+function yes(){
+    document.body.innerHTML =
+    "<h1 style='text-align:center;margin-top:40vh;'>She said YES 💖🎉<br>Happy Propose Day 🌹</h1>";
+}
+
+/* Naughty NO */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+});
+
+/* Roses */
+setInterval(()=>{
+    const p=document.createElement("div");
+    p.className="petal";
+    p.innerText="🌹";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
